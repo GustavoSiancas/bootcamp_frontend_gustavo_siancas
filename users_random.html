@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios</title>
+</head>
+
+<body>
+
+    <h1>Usuarios Random</h1>
+
+    <button onclick="loadUsers()">
+        Refrescar
+    </button>
+
+    <br><br>
+
+    <table border="1" cellpadding="10">
+
+        <thead>
+            <tr>
+                <th>Foto</th>
+                <th>Nombre</th>
+                <th>Genero</th>
+                <th>Ubicacion</th>
+                <th>Fecha Nacimiento</th>
+                <th>Email</th>
+            </tr>
+        </thead>
+
+        <tbody id="usersBody">
+
+        </tbody>
+
+    </table>
+
+    <script>
+
+        async function loadUsers() {
+
+            const tbody = document.getElementById("usersBody");
+
+            tbody.innerHTML = "";
+
+            try {
+
+                const response = await fetch(
+                    "http://localhost:8080/users/random?count=10"
+                );
+
+                const users = await response.json();
+
+                users.forEach(user => {
+
+                    const row = document.createElement("tr");
+
+                    row.innerHTML = `
+                    
+                        <td>
+                            <img 
+                                src="${user.avatar}" 
+                                width="80"
+                            >
+                        </td>
+
+                        <td>
+                            ${user.name}
+                        </td>
+
+                        <td>
+                            ${user.gender}
+                        </td>
+
+                        <td>
+                            ${user.ubication}
+                        </td>
+
+                        <td>
+                            ${user.birthDate}
+                        </td>
+
+                        <td>
+                            ${user.email}
+                        </td>
+                    
+                    `;
+
+                    tbody.appendChild(row);
+
+                });
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert("Error obteniendo usuarios");
+
+            }
+
+        }
+
+        loadUsers();
+
+    </script>
+
+</body>
+
+</html>
+```
